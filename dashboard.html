@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | RoadWatch</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">🚧 RoadWatch</a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../role-selection.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-heading">
+
+            <span class="tagline">ADMIN CONTROL PANEL</span>
+
+            <h1>Admin <span>Dashboard</span></h1>
+
+            <p>Monitor and manage all reported road issues.</p>
+
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <h3>Total Reports</h3>
+                <p id="totalReports">0</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <h3>Pending</h3>
+                <p id="pendingReports">0</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🔄</div>
+                <h3>In Progress</h3>
+                <p id="progressReports">0</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <h3>Resolved</h3>
+                <p id="resolvedReports">0</p>
+            </div>
+
+        </section>
+
+        <!-- MANAGE REPORTS -->
+
+        <section class="dashboard-section">
+
+            <h2>📋 Manage Road Reports</h2>
+
+            <div class="filter-container">
+
+                <div class="form-group">
+                    <label for="adminSearch">Search Reports</label>
+
+                    <input
+                        type="search"
+                        id="adminSearch"
+                        placeholder="Search by ID, title or category...">
+                </div>
+
+                <div class="form-group">
+                    <label for="statusFilter">Filter by Status</label>
+
+                    <select id="statusFilter">
+                        <option value="All">All Reports</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table class="reports-table">
+
+                    <thead>
+                        <tr>
+                            <th>Report ID</th>
+                            <th>Issue Title</th>
+                            <th>Category</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminReports">
+
+                        <tr>
+                            <td colspan="6">Loading reports...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 RoadWatch. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

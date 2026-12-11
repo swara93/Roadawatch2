@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Dashboard | RoadWatch</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">🚧 RoadWatch</a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../role-selection.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-heading">
+            <span class="tagline">USER PANEL</span>
+            <h1>User <span>Dashboard</span></h1>
+            <p>Report road problems and track your complaints.</p>
+        </section>
+
+        <!-- REPORT FORM -->
+
+        <section class="dashboard-section">
+
+            <h2>📍 Report a Road Issue</h2>
+
+            <form id="reportForm" class="report-form">
+
+                <div class="form-group">
+                    <label for="issueTitle">Issue Title *</label>
+
+                    <input
+                        type="text"
+                        id="issueTitle"
+                        placeholder="Example: Large pothole on road"
+                        maxlength="100"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="issueCategory">Issue Category *</label>
+
+                    <select id="issueCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Pothole">Pothole</option>
+                        <option value="Road Damage">Road Damage</option>
+                        <option value="Water Logging">Water Logging</option>
+                        <option value="Broken Streetlight">Broken Streetlight</option>
+                        <option value="Traffic Signal">Traffic Signal</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="issueDescription">Description *</label>
+
+                    <textarea
+                        id="issueDescription"
+                        rows="4"
+                        maxlength="1000"
+                        placeholder="Describe the road issue..."
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="issueAddress">Road Location / Address *</label>
+
+                    <input
+                        type="text"
+                        id="issueAddress"
+                        placeholder="Enter road location or address"
+                        maxlength="250"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Current GPS Location</label>
+
+                    <input type="hidden" id="latitude">
+                    <input type="hidden" id="longitude">
+
+                    <button
+                        type="button"
+                        class="btn location-btn"
+                        id="getLocation">
+                        📍 Get My Location
+                    </button>
+
+                    <p id="locationResult" class="help-text"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="issueImage">Upload Road Image</label>
+
+                    <input
+                        type="file"
+                        id="issueImage"
+                        accept="image/*">
+
+                    <p class="help-text">
+                        Maximum image size: 2 MB.
+                    </p>
+
+                    <div id="imagePreview"></div>
+                </div>
+
+                <button type="submit" class="btn submit-btn">
+                    Submit Road Issue →
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- USER REPORTS -->
+
+        <section class="dashboard-section">
+
+            <h2>📋 My Road Reports</h2>
+
+            <p class="section-description">
+                Track the status of your submitted complaints.
+            </p>
+
+            <div id="userReports" class="reports-container">
+
+                <p>Loading reports...</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 RoadWatch. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
